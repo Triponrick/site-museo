@@ -1,0 +1,215 @@
+/* RESET */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --cor-primaria: #004225;
+  --cor-secundaria: #C19A43;
+  --cor-texto: #222;
+  --cor-fundo: #F9F9F9;
+  --cor-fundo-alt: #EFEFEF;
+  --cor-branca: #FFF;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.7;
+}
+
+/* HERO */
+.hero-section {
+  background: url('https://upload.wikimedia.org/wikipedia/commons/6/68/PracinhasFEB_It%C3%A1lia_1944.jpg') center/cover no-repeat;
+  height: 80vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--cor-branca);
+}
+.hero-section .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+.hero-content {
+  z-index: 1;
+  max-width: 800px;
+  padding: 0 20px;
+}
+.hero-content h1 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 3rem;
+}
+.hero-content p { font-size: 1.2rem; margin: 20px 0; }
+.btn {
+  background: var(--cor-secundaria);
+  color: var(--cor-branca);
+  padding: 12px 30px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: 0.3s;
+}
+.btn:hover { background: #b1862e; transform: translateY(-3px); }
+
+/* NAV */
+nav {
+  background: rgba(0, 66, 37, 0.95);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(6px);
+}
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 20px;
+}
+.logo { color: var(--cor-branca); font-family: 'Oswald'; letter-spacing: 1px; }
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--cor-branca);
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+.nav-links li { margin: 0 15px; }
+.nav-links a {
+  color: var(--cor-branca);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--cor-secundaria); }
+
+/* SEÇÕES */
+.content-section {
+  padding: 80px 10%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.alternate-bg { background-color: var(--cor-fundo-alt); }
+h2 {
+  font-family: 'Oswald';
+  color: var(--cor-primaria);
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+h2::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: var(--cor-secundaria);
+  margin-top: 10px;
+}
+
+/* GALERIA */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+.gallery-item {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.gallery-item:hover img { transform: scale(1.08); }
+.caption {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  text-align: center;
+  font-size: 0.9rem;
+  padding: 8px;
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+.modal-content {
+  max-width: 90%;
+  max-height: 85%;
+  border-radius: 10px;
+}
+.close {
+  position: absolute;
+  top: 15px;
+  right: 30px;
+  color: #fff;
+  font-size: 40px;
+  cursor: pointer;
+}
+#caption {
+  color: #ddd;
+  text-align: center;
+  margin-top: 15px;
+}
+
+/* RODAPÉ */
+footer {
+  background: var(--cor-primaria);
+  color: var(--cor-branca);
+  text-align: center;
+  padding: 25px 10px;
+  font-size: 0.95rem;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 992px) {
+  .hero-content h1 { font-size: 2.4rem; }
+  .nav-links li { margin: 0 10px; }
+}
+@media (max-width: 768px) {
+  .hero-section { height: 70vh; }
+  .hero-content h1 { font-size: 2rem; }
+  .hero-content p { font-size: 1rem; }
+
+  .menu-toggle { display: block; }
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    background: rgba(0,66,37,0.97);
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 100%;
+    text-align: center;
+  }
+  .nav-links.active { display: flex; }
+  .nav-links li { margin: 15px 0; }
+}
+@media (max-width: 480px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .btn { padding: 10px 20px; font-size: 0.9rem; }
+}

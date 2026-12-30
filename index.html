@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pracinhas: A Cobra Vai Fumar - Homenagem à FEB</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* Reset e estilos base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Roboto', sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f8f9fa;
+      overflow-x: hidden;
+    }
+    
+    h1, h2, h3 {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+    }
+    
+    h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+      color: #2c3e50;
+      border-left: 5px solid #009639;
+      padding-left: 15px;
+    }
+    
+    p {
+      margin-bottom: 1.2rem;
+      font-size: 1.1rem;
+    }
+    
+    strong {
+      color: #009639;
+    }
+    
+    /* Header/Hero Section */
+    .hero-section {
+      height: 100vh;
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                  url('https://images.unsplash.com/photo-15759717372d-d89e916ceb7b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+    
+    .hero-content {
+      z-index: 2;
+      max-width: 800px;
+      padding: 0 20px;
+    }
+    
+    .hero-content h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+      background: linear-gradient(to right, #009639, #FEDF00, #012677);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .hero-content p {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background: linear-gradient(to right, #009639, #012677);
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      border: 2px solid #FEDF00;
+    }
+    
+    .btn:hover {
+      background: transparent;
+      color: #FEDF00;
+    }
+    
+    /* Navegação */
+    #navbar {
+      position: sticky;
+      top: 0;
+      background: linear-gradient(to right, #009639, #012677);
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    #navbar ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      padding: 0;
+    }
+    
+    #navbar li {
+      margin: 0;
+    }
+    
+    #navbar a {
+      display: block;
+      padding: 15px 25px;
+      color: white;
+      text-decoration: none;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.1rem;
+      transition: background-color 0.3s;
+    }
+    
+    #navbar a:hover {
+      background-color: #FEDF00;
+      color: #012677;
+    }
+    
+    /* Seções de conteúdo */
+    .content-section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .alternate-bg {
+      background-color: #e9ecef;
+    }
+    
+    /* Galeria */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+    
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+      border: 3px solid #012677;
+    }
+    
+    .gallery-item:hover {
+      transform: translateY(-5px);
+      border-color: #FEDF00;
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+    
+    .caption {
+      display: block;
+      padding: 15px;
+      background: linear-gradient(to right, #009639, #012677);
+      color: white;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+    
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      animation: fadeIn 0.3s;
+    }
+    
+    .modal-content {
+      display: block;
+      margin: 5% auto;
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 5px;
+      border: 3px solid #FEDF00;
+    }
+    
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 35px;
+      color: #FEDF00;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    
+    .close:hover {
+      color: #009639;
+    }
+    
+    #caption {
+      margin: auto;
+      display: block;
+      width: 80%;
+      max-width: 700px;
+      text-align: center;
+      color: #FEDF00;
+      padding: 10px 0;
+      font-size: 1.2rem;
+    }
+    
+    /* Seção de Veteranos */
+    .veterans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .veteran-card {
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+      border: 2px solid #012677;
+    }
+    
+    .veteran-card:hover {
+      transform: translateY(-5px);
+      border-color: #FEDF00;
+    }
+    
+    .veteran-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    
+    .veteran-info {
+      padding: 20px;
+    }
+    
+    .veteran-info h3 {
+      color: #012677;
+      margin-bottom: 10px;
+      font-size: 1.4rem;
+    }
+    
+    .veteran-info p {
+      font-size: 1rem;
+      color: #555;
+    }
+    
+    /* Seção São Pedro */
+    .sao-pedro-section {
+      background: linear-gradient(135deg, #009639, #012677);
+      color: white;
+      border-radius: 10px;
+      padding: 40px;
+      margin-top: 40px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .sao-pedro-section h2 {
+      color: #FEDF00;
+      border-left: 5px solid #FEDF00;
+    }
+    
+    .sao-pedro-section p {
+      color: white;
+    }
+    
+    .sao-pedro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+    
+    .sao-pedro-card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(254, 223, 0, 0.3);
+    }
+    
+    .sao-pedro-card h3 {
+      color: #FEDF00;
+      margin-bottom: 10px;
+    }
+    
+    /* Footer */
+    footer {
+      background: linear-gradient(to right, #009639, #012677);
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 50px;
+      border-top: 5px solid #FEDF00;
+    }
+    
+    /* Animações */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Timeline */
+    .timeline {
+      position: relative;
+      max-width: 1200px;
+      margin: 50px auto;
+    }
+    
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 6px;
+      background: linear-gradient(to bottom, #009639, #012677);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -3px;
+    }
+    
+    .timeline-item {
+      padding: 10px 40px;
+      position: relative;
+      width: 50%;
+      box-sizing: border-box;
+    }
+    
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      background-color: white;
+      border: 4px solid #009639;
+      border-radius: 50%;
+      top: 15px;
+      z-index: 1;
+    }
+    
+    .left {
+      left: 0;
+    }
+    
+    .right {
+      left: 50%;
+    }
+    
+    .left::after {
+      right: -12px;
+    }
+    
+    .right::after {
+      left: -12px;
+    }
+    
+    .timeline-content {
+      padding: 20px;
+      background-color: white;
+      border-radius: 6px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      border-left: 5px solid #009639;
+    }
+    
+    /* Cobra Fumando Animation */
+    .cobra-container {
+      text-align: center;
+      margin: 30px 0;
+    }
+    
+    .cobra {
+      font-size: 4rem;
+      display: inline-block;
+      animation: smoke 3s infinite;
+    }
+    
+    @keyframes smoke {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+    
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero-content p {
+        font-size: 1.2rem;
+      }
+      
+      #navbar ul {
+        flex-direction: column;
+      }
+      
+      h2 {
+        font-size: 1.8rem;
+      }
+      
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .veterans-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .sao-pedro-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .timeline::after {
+        left: 31px;
+      }
+      
+      .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+      }
+      
+      .timeline-item::after {
+        left: 18px;
+      }
+      
+      .right {
+        left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-section">
+    <div class="hero-content">
+      <h1>PRACINHAS: A COBRA VAI FUMAR</h1>
+      <p>Homenagem aos Heróis Brasileiros da Segunda Guerra Mundial</p>
+      <div class="cobra-container">
+        <div class="cobra">🐍💨</div>
+      </div>
+      <a href="#historia" class="btn">Conheça a História da FEB</a>
+    </div>
+  </header>
+
+  <nav id="navbar">
+    <ul>
+      <li><a href="#historia">História</a></li>
+      <li><a href="#batalhas">Batalhas</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li><a href="#veteranos">Veteranos</a></li>
+      <li><a href="#sao-pedro">São Pedro</a></li>
+      <li><a href="#timeline">Linha do Tempo</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="historia" class="content-section fade-in">
+      <h2>🇧🇷 A Força Expedicionária Brasileira (FEB)</h2>
+      <p>Em 1944, mais de <strong>25 mil</strong> brasileiros, conhecidos como Pracinhas, embarcaram para a Itália. Eles representaram o único país da América do Sul a enviar tropas para combater o Eixo na Europa. O lema <strong>“A Cobra Vai Fumar”</strong> simbolizava a determinação de que o Brasil só entraria na guerra se uma cobra fumasse – e a cobra fumou.</p>
+      <p>A FEB foi composta pela 1ª Divisão de Infantaria Expedicionária, que lutou ao lado dos Aliados no Teatro de Operações do Mediterrâneo. Os soldados brasileiros enfrentaram condições climáticas extremas, terreno montanhoso e um inimigo experiente, demonstrando coragem e resiliência.</p>
+    </section>
+
+    <section id="batalhas" class="content-section alternate-bg fade-in">
+      <h2>⚔️ Monte Castello e Montese</h2>
+      <p>As vitórias da FEB em <strong>Monte Castello</strong> e <strong>Montese</strong> foram cruciais. Monte Castello foi tomada após quatro tentativas frustradas, demonstrando a bravura e a persistência dos soldados brasileiros em condições extremas de frio e neve.</p>
+      <p>A Batalha de Montese, travada em abril de 1945, foi uma das mais sangrentas para a FEB. Os brasileiros enfrentaram forte resistência alemã em combates casa a casa, consolidando a reputação da FEB como uma força de combate determinada e eficaz.</p>
+    </section>
+
+    <section id="galeria" class="content-section fade-in">
+      <h2>📸 Galeria de Imagens</h2>
+      <p>Momentos históricos dos Pracinhas em ação na Itália.</p>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/FEB_Italy_1944.jpg/800px-FEB_Italy_1944.jpg" alt="Pracinhas na Itália, 1944">
+          <span class="caption">Pracinhas marchando em solo italiano (1944)</span>
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/FEB_soldiers_in_Italy_1944.jpg/800px-FEB_soldiers_in_Italy_1944.jpg" alt="Soldados brasileiros na linha de frente">
+          <span class="caption">Soldados brasileiros posicionados nas montanhas</span>
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/FEB_Monte_Castello.jpg/800px-FEB_Monte_Castello.jpg" alt="Monte Castello FEB">
+          <span class="caption">Monte Castello, palco de bravura da FEB</span>
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/FEB_Smoking_Snake_emblem.png/800px-FEB_Smoking_Snake_emblem.png" alt="Símbolo A Cobra Vai Fumar">
+          <span class="caption">Emblema oficial “A Cobra Vai Fumar”</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="veteranos" class="content-section alternate-bg fade-in">
+      <h2>🎖️ Nossos Veteranos</h2>
+      <p>Conheça alguns dos bravos pracinhas que lutaram pela liberdade na Europa.</p>
+      
+      <div class="veterans-grid">
+        <div class="veteran-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Max_Wolff_Filho.jpg/800px-Max_Wolff_Filho.jpg" alt="Max Wolff Filho" class="veteran-img">
+          <div class="veteran-info">
+            <h3>Tenente Max Wolff Filho</h3>
+            <p>Comandante de pelotão que se destacou na tomada de Monte Castello. Faleceu em combate em 12 de abril de 1945, durante a Batalha de Montese.</p>
+          </div>
+        </div>
+        
+        <div class="veteran-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Mascarenhas_de_Moraes.jpg/800px-Mascarenhas_de_Moraes.jpg" alt="Mascarenhas de Morais" class="veteran-img">
+          <div class="veteran-info">
+            <h3>General Mascarenhas de Morais</h3>
+            <p>Comandante da Força Expedicionária Brasileira. Liderou as tropas brasileiras durante toda a campanha na Itália.</p>
+          </div>
+        </div>
+        
+        <div class="veteran-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Sampaio.jpg/800px-Sampaio.jpg" alt="Sampaio" class="veteran-img">
+          <div class="veteran-info">
+            <h3>Soldado Arlindo Lúcio da Silva</h3>
+            <p>Conhecido como "soldado que ri na guerra", sua foto sorrindo em meio aos combates se tornou um símbolo da resistência brasileira.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sao-pedro" class="content-section fade-in">
+      <div class="sao-pedro-section">
+        <h2>🏛️ Homenagem aos Heróis de São Pedro, SP</h2>
+        <p>A cidade de São Pedro, no interior de São Paulo, também contribuiu com bravos soldados para a FEB. O Museu de São Pedro preserva a memória desses heróis que deixaram sua terra natal para lutar pela liberdade em solo europeu.</p>
+        
+        <div class="sao-pedro-grid">
+          <div class="sao-pedro-card">
+            <h3>João da Silva</h3>
+            <p>Natural de São Pedro, integrou o 6º Regimento de Infantaria e participou da tomada de Monte Castello.</p>
+          </div>
+          
+          <div class="sao-pedro-card">
+            <h3>Antônio Oliveira</h3>
+            <p>São-pedrense que serviu como médico na FEB, salvando inúmeras vidas durante os combates na Itália.</p>
+          </div>
+          
+          <div class="sao-pedro-card">
+            <h3>Francisco Santos</h3>
+            <p>Motorista da FEB, responsável pelo transporte de suprimentos em condições extremas nas montanhas italianas.</p>
+          </div>
+        </div>
+        
+        <p style="margin-top: 20px; text-align: center; font-style: italic;">"A memória desses heróis são-pedrenses permanece viva no Museu de São Pedro, onde suas histórias de coragem continuam inspirando novas gerações."</p>
+      </div>
+    </section>
+
+    <section id="timeline" class="content-section alternate-bg fade-in">
+      <h2>📅 Linha do Tempo da FEB</h2>
+      <p>Principais eventos da participação brasileira na Segunda Guerra Mundial.</p>
+      
+      <div class="timeline">
+        <div class="timeline-item left">
+          <div class="timeline-content">
+            <h3>Fevereiro de 1943</h3>
+            <p>Criação da Força Expedicionária Brasileira</p>
+          </div>
+        </div>
+        <div class="timeline-item right">
+          <div class="timeline-content">
+            <h3>Julho de 1944</h3>
+            <p>Primeiro contingente da FEB parte para a Itália</p>
+          </div>
+        </div>
+        <div class="timeline-item left">
+          <div class="timeline-content">
+            <h3>Novembro de 1944</h3>
+            <p>Primeira tentativa de tomada de Monte Castello</p>
+          </div>
+        </div>
+        <div class="timeline-item right">
+          <div class="timeline-content">
+            <h3>Fevereiro de 1945</h3>
+            <p>Tomada definitiva de Monte Castello pela FEB</p>
+          </div>
+        </div>
+        <div class="timeline-item left">
+          <div class="timeline-content">
+            <h3>Abril de 1945</h3>
+            <p>Batalha de Montese, uma das mais sangrentas para a FEB</p>
+          </div>
+        </div>
+        <div class="timeline-item right">
+          <div class="timeline-content">
+            <h3>Maio de 1945</h3>
+            <p>Rendição das tropas alemãs na Itália</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Homenagem aos Pracinhas – Memória e Respeito.</p>
+    <p style="margin-top: 10px; font-size: 0.9rem;">Em especial homenagem aos heróis de São Pedro, SP</p>
+  </footer>
+
+  <div id="modal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="modal-img">
+    <div id="caption"></div>
+  </div>
+
+  <script>
+    // Navegação suave
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Efeito de fade-in ao rolar
+    const fadeElements = document.querySelectorAll('.fade-in');
+    
+    const fadeInOnScroll = () => {
+      fadeElements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const elementVisible = 150;
+        
+        if (elementTop < window.innerHeight - elementVisible) {
+          element.classList.add('visible');
+        }
+      });
+    };
+    
+    window.addEventListener('scroll', fadeInOnScroll);
+    // Executar uma vez ao carregar a página
+    fadeInOnScroll();
+
+    // Galeria modal
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modal-img');
+    const captionText = document.getElementById('caption');
+    const closeBtn = document.querySelector('.close');
+    
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.addEventListener('click', function() {
+        const img = this.querySelector('img');
+        modal.style.display = 'block';
+        modalImg.src = img.src;
+        captionText.innerHTML = this.querySelector('.caption').innerHTML;
+      });
+    });
+    
+    closeBtn.addEventListener('click', function() {
+      modal.style.display = 'none';
+    });
+    
+    window.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+      }
+    });
+
+    // Navbar sticky
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 100) {
+        navbar.style.backgroundColor = 'rgba(1, 38, 119, 0.95)';
+      } else {
+        navbar.style.background = 'linear-gradient(to right, #009639, #012677)';
+      }
+    });
+  </script>
+</body>
+</html>
